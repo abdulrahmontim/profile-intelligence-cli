@@ -18,7 +18,7 @@ Supports authentication, profile management, search, and CSV export from your te
 ```bash
 git clone https://github.com/abdulrahmontim/profile-intelligence-cli
 cd profile-intelligence-cli
-pip install -e .
+pip install -r requirements.txt
 ```
 
 After installation, `insighta` is available globally from any directory.
