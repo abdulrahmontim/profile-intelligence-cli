@@ -9,7 +9,6 @@ def cli():
     ...
 
 
-
 @cli.command()
 def login():
     """Login with GitHub"""
@@ -26,7 +25,6 @@ def logout():
 def whoami():
     """Show currently logged in user"""
     auth.whoami()
-
 
 
 @cli.group(name="profiles")

@@ -13,6 +13,7 @@ BASE_URL = os.environ.get(
     "https://profile-intelligence-api.up.railway.app"
 )
 
+
 def save_credentials(data):
     CREDENTIALS_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(CREDENTIALS_PATH, "w") as f:
@@ -23,7 +24,7 @@ def load_credentials():
     if CREDENTIALS_PATH.exists():
         with open(CREDENTIALS_PATH) as f:
             return json.load(f)
-        
+
     return None
 
 

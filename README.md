@@ -18,10 +18,10 @@ Supports authentication, profile management, search, and CSV export from your te
 ```bash
 git clone https://github.com/abdulrahmontim/profile-intelligence-cli
 cd profile-intelligence-cli
-pip install -r requirements.txt
+pip install -e .
 ```
 
-After installation, `insighta` is available globally from any directory.
+After installation, `insighta` is available from any directory in the same Python environment.
 
 Verify:
 ```bash
@@ -32,12 +32,22 @@ insighta --help
 
 ## Configuration
 
-Create a `.env` file in the project root:
+Copy the example file in the project root:
 
 ```bash
-GITHUB_CLIENT_ID=your_github_cli_oauth_app_client_id
-INSIGHTA_API_URL=https://profile-intelligence-api-production.up.railway.app
+cp .env.example .env
 ```
+
+On Windows PowerShell, use `Copy-Item .env.example .env`.
+
+Then edit `.env`:
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GITHUB_CLIENT_ID` | Yes | Client ID of the GitHub OAuth app used by the CLI. This is public, not a secret. |
+| `INSIGHTA_API_URL` | No | Backend URL. Leave it commented out to use the built-in default. |
+
+> **Keep secrets on the backend.** The GitHub client secret and the JWT secret belong only on the backend. The CLI does not need them, so never put them in this project's `.env` or `.env.example`. `.env` is ignored by Git and must never be committed.
 
 Tokens are stored automatically at `~/.insighta/credentials.json` after login.
 

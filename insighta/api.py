@@ -9,27 +9,27 @@ def get_headers():
     creds = load_credentials()
     if creds:
         return {
-        "Authorization": f"Bearer {creds['access_token']}",
-        "X-API-Version": "1"
+            "Authorization": f"Bearer {creds['access_token']}",
+            "X-API-Version": "1"
         }
-    
+
     return None
 
 
 def refresh_tokens():
     creds = load_credentials()
-    
+
     if not creds:
         return False
-    
-    res  = httpx.post(
+
+    res = httpx.post(
         f"{BASE_URL}/auth/refresh",
         json={"refresh_token": creds["refresh_token"]}
     )
-    
+
     if res.status_code == 200:
         data = res.json()
-        
+
         creds["access_token"] = data["access_token"]
         creds["refresh_token"] = data["refresh_token"]
         save_credentials(creds)
@@ -44,7 +44,7 @@ def request(method, path, **kwargs):
     if not headers:
         console.print("[red]Not logged in. Run: insighta login[/red]")
         return None
-    
+
     extra_headers = kwargs.pop("headers", {})
     headers.update(extra_headers)
 
@@ -62,8 +62,3 @@ def request(method, path, **kwargs):
             return None
 
     return res
-
-
-
-
-
