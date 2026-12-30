@@ -5,8 +5,8 @@ from rich.table import Table
 from .api import request
 
 
-
 console = Console()
+
 
 def display_table(profiles: list):
     table = Table(show_header=True, header_style="bold cyan", expand=True, width=console.width)
@@ -31,13 +31,20 @@ def display_table(profiles: list):
 def list_profiles(gender, country, age_group, min_age, max_age,
                   sort_by, order, page, limit):
     params = {"page": page, "limit": limit}
-    if gender: params["gender"] = gender
-    if country: params["country"] = country
-    if age_group: params["age_group"] = age_group
-    if min_age: params["min_age"] = min_age
-    if max_age: params["max_age"] = max_age
-    if sort_by: params["sort_by"] = sort_by
-    if order: params["order"] = order
+    if gender:
+        params["gender"] = gender
+    if country:
+        params["country"] = country
+    if age_group:
+        params["age_group"] = age_group
+    if min_age:
+        params["min_age"] = min_age
+    if max_age:
+        params["max_age"] = max_age
+    if sort_by:
+        params["sort_by"] = sort_by
+    if order:
+        params["order"] = order
 
     with console.status("[cyan]Fetching profiles...[/cyan]"):
         response = request("GET", "/api/profiles", params=params)
@@ -117,8 +124,10 @@ def create_profile(name: str):
 
 def export_profiles(fmt: str, gender, country):
     params = {"format": fmt}
-    if gender: params["gender"] = gender
-    if country: params["country"] = country
+    if gender:
+        params["gender"] = gender
+    if country:
+        params["country"] = country
 
     with console.status("[cyan]Exporting profiles...[/cyan]"):
         response = request("GET", "/api/profiles/export", params=params)
@@ -133,5 +142,3 @@ def export_profiles(fmt: str, gender, country):
         f.write(response.text)
 
     console.print(f"[green]Exported to {filepath}[/green]")
-
-

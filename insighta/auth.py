@@ -88,14 +88,13 @@ def login():
     server.server_close()
 
     if "error" in result:
-        console.print(f"[red]Login failed[/red]")
+        console.print("[red]Login failed[/red]")
         return
 
     if not result.get("code"):
         console.print("[red]Login failed. No code received.[/red]")
         return
 
-    
     with console.status("[cyan]Completing login...[/cyan]"):
         response = httpx.post(
             f"{BASE_URL}/auth/cli/callback",
@@ -110,7 +109,7 @@ def login():
         if response.status_code != 200:
             console.print(f"[red]Login failed: {response.status_code} — {response.text}[/red]")
             return
-        
+
     data = response.json()
 
     save_credentials({
